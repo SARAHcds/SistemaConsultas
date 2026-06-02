@@ -15,6 +15,9 @@ public class MedicoService {
     @Autowired
     private MedicoRepository medicoRepository;
 
+    public Medico login(String cpf, String senha) {
+        return medicoRepository.findByCpfAndSenha(cpf, senha);
+    }
 
     //SALVAR CADASTRO MÉDICO
     public Medico salvar(Medico medico) { medico.setStatus(StatusMedico.ATIVO);
@@ -34,10 +37,10 @@ public class MedicoService {
 
     //BUSCAR MÉDICO POR ESPECIALIDADE
     public List<Medico> buscarPorEspecialidade(String especialidade) {
-        return medicoRepository.findByNomeEspecialidade(especialidade);
+        return medicoRepository.buscarPorEspecialidade(especialidade);
     }
 
-    //BUSCAR  ESPECIALIDADE
+    //BUSCAR  ESPECIALIDADE CADASTRADA
     public List<String> listarEspecialidades() {
         return medicoRepository.listarEspecialidades();
     }

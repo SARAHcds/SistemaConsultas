@@ -7,7 +7,7 @@ public class MedicoDTO {
     private String nome;
     private String cpf;
     private String telefone;
-    private String nomeEspecialidade;
+    private String especialidade;
     private StatusMedico status;
 
 
@@ -37,12 +37,12 @@ public class MedicoDTO {
         this.telefone = telefone;
     }
 
-    public String getNomeEspecialidade() {
-        return nomeEspecialidade;
+    public String getEspecialidade() {
+        return especialidade;
     }
 
-    public void setNomeEspecialidade(String nomeEspecialidade) {
-        this.nomeEspecialidade = nomeEspecialidade;
+    public void setEspecialidade(String especialidade) {
+        this.especialidade = especialidade;
     }
 
     public StatusMedico getStatus() {

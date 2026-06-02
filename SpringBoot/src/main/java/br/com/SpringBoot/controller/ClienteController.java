@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import br.com.SpringBoot.dto.ClienteDTO;
 import java.util.List;
 
-//  DTO NÃO é tabela DTO só transporte as dados.
+//  DTO NÃO é tabela DTO só transporta os dados.
 
 @RestController
 @RequestMapping("/cliente")
@@ -15,17 +15,6 @@ public class ClienteController {
 
     @Autowired
     private ClienteService clienteService;
-
-
-    //END POINT LOGIN
-    @PostMapping("/login")
-    public Cliente login(@RequestBody Cliente cliente) {
-
-        return clienteService.login(
-                cliente.getCpf(),
-                cliente.getNascimento()
-        );
-    }
 
     // SALVAR CLIENTE
     @PostMapping
@@ -42,34 +31,32 @@ public class ClienteController {
         return clienteService.salvar(cliente);
     }
 
+    //END POINT LOGIN
+    @PostMapping("/login")
+    public Cliente login(@RequestBody ClienteDTO clienteDTO) {
+
+        return clienteService.login(
+                clienteDTO.getCpf(),
+                clienteDTO.getNascimento()
+        );
+    }
+
+
     // LISTAR CLIENTES
     @GetMapping
     public List<Cliente> listar(){
         return clienteService.listar();
     }
 
-    // BUSCAR CLIENTE POR ID
-    @GetMapping("/{id}")
-    public Cliente buscarPorId(@PathVariable Integer id){
-        return clienteService.buscarPorId(id);
-    }
+    // BUSCAR CLIENTE POR CPF
+    @GetMapping("/cpf/{cpf}")
+    public Cliente buscarPorCpf(@PathVariable String cpf){return clienteService.buscarPorCpf(cpf);}
+
 
     // ATUALIZAR CLIENTE
     @PutMapping("/{id}")
-    public Cliente atualizar(@PathVariable Integer id,
-                             @RequestBody Cliente cliente){
-
+    public Cliente atualizar(@PathVariable Integer id, @RequestBody Cliente cliente){
         return clienteService.atualizar(id, cliente);
     }
 
-    //DELETAR CLIENTE
-    @DeleteMapping("/{id}")
-    public String deletarCliente(@PathVariable Integer id){
-        try {
-            clienteService.deletarCliente(id);
-            return "Cliente deletado com sucesso!";
-        } catch (Exception e) {
-            return "Não é possível deletar este cliente, pois ele possui consultas cadastradas.";
-        }
-    }
 }

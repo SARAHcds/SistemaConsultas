@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Consulta</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Controle de Consulta</h1>
+
+    <form id="formConsulta">
+
+        <label>Especialidade</label>
+        <select id="especialidade">
+            <option value="">Selecione a especialidade</option>
+        </select>
+
+        <label>Médico</label>
+        <select id="idMedico">
+            <option value="">Selecione um médico</option>
+        </select>
+
+        <label>Data da consulta</label>
+        <input type="date" id="dataConsulta">
+
+        <label>Hora da consulta</label>
+        <select id="horaConsulta">
+            <option value="">Selecione um horário</option>
+            <option value="08:00">08:00</option>
+            <option value="09:00">09:00</option>
+            <option value="10:00">10:00</option>
+            <option value="11:00">11:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+        </select>
+
+        <div id="resumoConsulta" class="card-resumo"></div>
+
+        <button type="submit" class="botao">Agendar</button>
+
+    </form>
+
+    <hr>
+
+    <button id="btnHistorico" class="botao">
+        Histórico de Consultas
+    </button>
+
+    <div id="historicoConsultas" style="display:none; margin-top:20px;">
+        <h2>Consultas cadastradas</h2>
+        <div id="listaConsultas">
+            <p>Nenhuma consulta carregada ainda.</p>
+        </div>
+    </div>
+    <hr>
+    <p><a href="/">Sair</a></p>
+
+</div>
+
+<script>
+    const especialidade = document.getElementById("especialidade");
+    const medico = document.getElementById("idMedico");
+    const dataConsulta = document.getElementById("dataConsulta");
+    const horaConsulta = document.getElementById("horaConsulta");
+    const resumo = document.getElementById("resumoConsulta");
+    const formConsulta = document.getElementById("formConsulta");
+
+    async function carregarEspecialidades() {
+        const resposta = await fetch("/medico/especialidades");
+        const especialidades = await resposta.json();
+
+        especialidade.innerHTML = '<option value="">Selecione a especialidade</option>';
+
+        especialidades.forEach(function(e) {
+            especialidade.innerHTML += `<option value="${e}">${e}</option>`;
+        });
+    }
+
+    especialidade.addEventListener("change", async function () {
+        medico.innerHTML = '<option value="">Selecione um médico</option>';
+
+        if (!especialidade.value) {
+            mostrarResumo();
+            return;
+        }
+
+        const resposta = await fetch(`/medico/especialidade/${encodeURIComponent(especialidade.value)}`);
+        const medicos = await resposta.json();
+
+        medicos.forEach(function(m) {
+            medico.innerHTML += `<option value="${m.id}">${m.nome}</option>`;
+        });
+
+        mostrarResumo();
+    });
+
+    function mostrarResumo() {
+        const nomeMedico = medico.value
+            ? medico.options[medico.selectedIndex].text
+            : "Não selecionado";
+
+        resumo.innerHTML = `
+            <p><strong>Especialidade:</strong> ${especialidade.value || "Não selecionada"}</p>
+            <p><strong>Médico:</strong> ${nomeMedico}</p>
+            <p><strong>Data:</strong> ${dataConsulta.value || "Não selecionada"}</p>
+            <p><strong>Horário:</strong> ${horaConsulta.value || "Não selecionado"}</p>
+        `;
+    }
+
+    medico.addEventListener("change", mostrarResumo);
+    dataConsulta.addEventListener("change", mostrarResumo);
+    horaConsulta.addEventListener("change", mostrarResumo);
+
+    formConsulta.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const clienteId = localStorage.getItem("clienteId");
+
+        const consulta = {
+            dataConsulta: dataConsulta.value,
+            horaConsulta: horaConsulta.value,
+            cliente: { id: clienteId },
+            medico: { id: medico.value }
+        };
+
+        const resposta = await fetch("/consulta", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(consulta)
+        });
+
+        if (resposta.ok) {
+            alert("Consulta agendada com sucesso!");
+        } else {
+            alert("Erro ao agendar consulta!");
+        }
+    });
+
+    carregarEspecialidades();
+    mostrarResumo();
+</script>
+</body>
+</html>

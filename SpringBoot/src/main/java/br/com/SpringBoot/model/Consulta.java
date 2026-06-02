@@ -36,17 +36,13 @@ import br.com.SpringBoot.enums.StatusConsulta;
             this.protocolo = protocolo;
         }
 
-        public LocalDate getDataConsulta() {
-            return dataConsulta; }
+        public LocalDate getDataConsulta() {return dataConsulta; }
 
-        public void setDataConsulta(LocalDate dataConsulta) {
-            this.dataConsulta = dataConsulta; }
+        public void setDataConsulta(LocalDate dataConsulta) {this.dataConsulta = dataConsulta; }
 
-        public LocalTime getHoraConsulta() {
-            return horaConsulta; }
+        public LocalTime getHoraConsulta() {return horaConsulta; }
 
-        public void setHoraConsulta(LocalTime horaConsulta) {
-            this.horaConsulta = horaConsulta; }
+        public void setHoraConsulta(LocalTime horaConsulta) {this.horaConsulta = horaConsulta; }
 
         public StatusConsulta getStatus() {
             return status;
@@ -57,15 +53,11 @@ import br.com.SpringBoot.enums.StatusConsulta;
         }
 
 
-        public Cliente getCliente() {
-            return cliente; }
-        public void setCliente(Cliente cliente) {
-            this.cliente = cliente; }
+        public Cliente getCliente() {return cliente; }
 
-        public Medico getMedico() {
-            return medico; }
+        public void setCliente(Cliente cliente) {this.cliente = cliente; }
 
-        public void setMedico(Medico medico) {
-            this.medico = medico; }
+        public Medico getMedico() { return medico; }
 
-    }
+        public void setMedico(Medico medico) {this.medico = medico; }
+}

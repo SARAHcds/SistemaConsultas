@@ -25,7 +25,6 @@ public class ConsultaController {
 
         consulta.setDataConsulta(consultaDTO.getDataConsulta());
         consulta.setHoraConsulta(consultaDTO.getHoraConsulta());
-
         consulta.setCliente(consultaDTO.getCliente());
         consulta.setMedico(consultaDTO.getMedico());
 
@@ -44,6 +43,11 @@ public class ConsultaController {
         return consultaService.buscarPorProtocolo(protocolo);
     }
 
+    @GetMapping("/cliente/{cpf}")
+    public List<Consulta> listarPorCpfCliente(@PathVariable String cpf) {
+        return consultaService.listarPorCpfCliente(cpf);
+    }
+
     // ALTERAR / REAGENDAR CONSULTA
     @PutMapping("/{protocolo}")
     public Consulta alterarConsulta(@PathVariable Long protocolo, @RequestBody Consulta consulta) {
@@ -58,5 +62,10 @@ public class ConsultaController {
         return consultaService.cancelarConsulta(protocolo);
     }
 
+    // MEDICO ACESSANDO ALISTA DE CONSULTAS DELE
+    @GetMapping("/medico/{idMedico}")
+    public List<Consulta> listarPorMedico(@PathVariable Integer idMedico) {
+        return consultaService.listarPorMedico(idMedico);
+    }
 
 }

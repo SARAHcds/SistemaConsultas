@@ -18,7 +18,9 @@ public class ClienteService {
     //LOGIN
     public Cliente login(String cpf, LocalDate nascimento) {
         return clienteRepository.findByCpfAndNascimento(cpf, nascimento);
+
     }
+
     // SALVAR
     public Cliente salvar(Cliente cliente){
         if(clienteRepository.existsByCpf(cliente.getCpf())) {
@@ -33,10 +35,8 @@ public class ClienteService {
         return clienteRepository.findAll();
     }
 
-    // BUSCAR CLIENTE POR ID
-    public Cliente buscarPorId(Integer id){
-        return clienteRepository.findById(id).orElse(null);
-    }
+    // BUSCAR CLIENTE POR CPF
+    public Cliente buscarPorCpf(String cpf){return clienteRepository.findByCpf(cpf);}
 
     // ATUALIZAR CLIENTE
     public Cliente atualizar(Integer id, Cliente cliente){

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Médico</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Login para Médicos</h1>
+
+    <form id="formLogin">
+        <label>CPF</label>
+        <input type="text" id="cpf" placeholder="Digite seu CPF" required>
+
+        <label>Senha</label>
+        <input type="password" id="senha" placeholder="Digite sua senha" required>
+
+        <button type="submit" class="botao">Entrar</button>
+    </form>
+
+    <p><a href="/">Voltar para tela inicial</a></p>
+</div>
+
+<script>
+    const form = document.getElementById("formLogin");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const cpf = document.getElementById("cpf").value;
+        const senha = document.getElementById("senha").value;
+
+        const resposta = await fetch("/medico/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                cpf: cpf,
+                senha: senha
+            })
+        });
+
+        if (resposta.ok) {
+            const medico = await resposta.json();
+
+            if (medico == null || medico.id == null) {
+                alert("CPF ou senha inválidos!");
+                return;
+            }
+
+            localStorage.setItem("medicoId", medico.id);
+            localStorage.setItem("medicoNome", medico.nome);
+            localStorage.setItem("medicoEspecialidade", medico.especialidade);
+
+            alert("Login realizado com sucesso!");
+            window.location.href = "/controle-medico";
+        } else {
+            alert("Erro ao fazer login!");
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Cadastro de Cliente</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -11,25 +11,25 @@
     <h1>Cadastro de Cliente</h1>
 
     <form id="formCliente">
-        <label>Nome</label>
+        <label for="nome">Nome</label>
         <input type="text" id="nome" required>
 
-        <label>CPF</label>
-        <input type="text" id="cpf" required>
+        <label for="cpf">CPF</label>
+        <input type="text" id="cpf" maxlength="11" required>
 
-        <label>Email</label>
+        <label for="email">Email</label>
         <input type="email" id="email" required>
 
-        <label>Telefone</label>
-        <input type="text" id="telefone" required>
+        <label for="telefone">Telefone</label>
+        <input type="text" id="telefone" maxlength="11" required>
 
-        <label>Data de nascimento</label>
+        <label for="nascimento">Data de nascimento</label>
         <input type="date" id="nascimento" required>
 
-        <button type="submit">Cadastrar</button>
+        <button type="submit" class="botao">Cadastrar</button>
     </form>
 
-    <p><a href="/">Voltar para login</a></p>
+    <a href="/login-cliente" class="opcao voltar">Voltar para login</a>
 </div>
 
 <script>
@@ -51,10 +51,15 @@
             },
             body: JSON.stringify(cliente)
         })
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Erro ao cadastrar cliente");
+            }
+            return response.json();
+        })
         .then(data => {
             alert("Cliente cadastrado com sucesso!");
-            window.location.href = "/";
+            window.location.href = "/login-cliente";
         })
         .catch(error => {
             alert("Erro ao cadastrar cliente.");

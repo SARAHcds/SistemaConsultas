@@ -2,15 +2,15 @@ type: collection.insomnia.rest/5.0
 schema_version: "5.1"
 name: GerenciarConsultas
 meta:
-  id: wrk_16e2d1902d7346e3945b0d4bdda89d9d
-  created: 1778955254307
-  modified: 1779038152864
+  id: wrk_e0f1e1dfae9c451b83e58c2085edfc5a
+  created: 1780262825586
+  modified: 1780262825586
   description: ""
 collection:
   - url: http://localhost:8080/cliente
     name: CadastrarCliente
     meta:
-      id: req_69145bdd33d34315a62acf5186c43a42
+      id: req_ef815d225cdd407da5b9bff6f063ee71
       created: 1778955254438
       modified: 1779409306438
       isPrivate: false
@@ -45,7 +45,7 @@ collection:
   - url: http://localhost:8080/cliente
     name: ListarClientes
     meta:
-      id: req_32ad25fe6c4a477b9b3a991206873f95
+      id: req_15e25801895244e08f40f2e6b098cf1b
       created: 1778955745989
       modified: 1779405883387
       isPrivate: false
@@ -76,7 +76,7 @@ collection:
   - url: http://localhost:8080/cliente/1
     name: BuscarClienteId
     meta:
-      id: req_e97e5a18740849f19c6a9c141f513b76
+      id: req_6fad015bea3d4d05809edbb8d9c4acc6
       created: 1778956713645
       modified: 1779405939746
       isPrivate: false
@@ -107,7 +107,7 @@ collection:
   - url: http://localhost:8080/cliente/1
     name: AtualizarCliente
     meta:
-      id: req_97e6e34aa3a64fffa9bf95e857f464fb
+      id: req_cbfd6670ff6a4ea5b5e47dcb6fec2e7c
       created: 1778958169973
       modified: 1779405322609
       isPrivate: false
@@ -142,7 +142,7 @@ collection:
   - url: http://localhost:8080/cliente/1
     name: DeleteCliente
     meta:
-      id: req_62fb442cf9944274b906503a5397be60
+      id: req_7d83b5e38cfe4677819714f9d5973686
       created: 1778958552591
       modified: 1779386226300
       isPrivate: false
@@ -165,7 +165,7 @@ collection:
   - url: http://localhost:8080/consulta
     name: CadastrarConsulta
     meta:
-      id: req_63d3db7308354fcf85a4692c347152de
+      id: req_063052646c3c4bce82fb637ed24e7ecb
       created: 1779374228883
       modified: 1779410974855
       isPrivate: false
@@ -205,7 +205,7 @@ collection:
   - url: http://localhost:8080/medico
     name: CadastrarMedico
     meta:
-      id: req_1b32b57337e24da390f3a0454a0adbad
+      id: req_af11cc73f80f4d4d9d33fe60fefee8a6
       created: 1779374601657
       modified: 1779410006569
       isPrivate: false
@@ -240,7 +240,7 @@ collection:
   - url: http://localhost:8080/consulta
     name: ListarConsultas
     meta:
-      id: req_f948e8172d1742a2ad13eb93430e45cc
+      id: req_93d29e4120b24f8b9e03d00b7ec9ae52
       created: 1779375431439
       modified: 1779405984668
       isPrivate: false
@@ -271,7 +271,7 @@ collection:
   - url: http://localhost:8080/consulta/1
     name: BuscarConsultaProtocolo
     meta:
-      id: req_33665eaf40a546bdae5022238f548af5
+      id: req_f2c1964511bb49c5ab0fca03240a89ab
       created: 1779375615516
       modified: 1779406317718
       isPrivate: false
@@ -302,7 +302,7 @@ collection:
   - url: http://localhost:8080/consulta/1
     name: AtualizarConsultaProtocolo
     meta:
-      id: req_086dc62e33d5464681c2118f0c10e625
+      id: req_2230ee3e00694883a6169b4fc08de40c
       created: 1779376795563
       modified: 1779405800792
       isPrivate: false
@@ -340,7 +340,7 @@ collection:
   - url: http://localhost:8080/consulta/cancelar/1
     name: AtualizarCancelarConsulta
     meta:
-      id: req_544499036d5849a1a7d5e2f9f96856b3
+      id: req_de1d02b80f684ef5bafe6a54fb068d8c
       created: 1779379237125
       modified: 1779405836534
       isPrivate: false
@@ -371,7 +371,7 @@ collection:
   - url: http://localhost:8080/medico
     name: ListarMedicos
     meta:
-      id: req_07bcd738e8304ca5b85285c94ee1e385
+      id: req_845541095db94233b317fbbac2c640ac
       created: 1779379535452
       modified: 1779405953332
       isPrivate: false
@@ -400,12 +400,12 @@ collection:
         send: true
         store: true
       rebuildPath: true
-  - url: http://localhost:8080/medico/1
-    name: BuscarMedicoId
+  - url: http://localhost:8080/medico/especialidades
+    name: BuscarMedicoEspecialidade
     meta:
-      id: req_89840db0be52432ea58e4a79a57723be
+      id: req_d32215cfe8584ec4a16acf03c4604212
       created: 1779379615314
-      modified: 1779405965309
+      modified: 1780368096716
       isPrivate: false
       description: ""
       sortKey: -1778955254406.75
@@ -434,7 +434,7 @@ collection:
   - url: http://localhost:8080/medico/1
     name: AtualizarMedico
     meta:
-      id: req_c7181f85b8274c049c2a94106746c00e
+      id: req_07ed84f0f10247118e5107a765123b60
       created: 1779380341798
       modified: 1779405711219
       isPrivate: false
@@ -469,7 +469,7 @@ collection:
   - url: http://localhost:8080/medico/inativar/1
     name: InativarMedico
     meta:
-      id: req_1c47c51e98f64f20bb910bd953827397
+      id: req_6fe9238142454b92825de9e17704e9c6
       created: 1779387494047
       modified: 1779405736148
       isPrivate: false
@@ -500,7 +500,7 @@ collection:
   - url: http://localhost:8080/medico/especialidade/Cardiologia
     name: ListarMedicoEspecialidade
     meta:
-      id: req_92cf4bc7fb5d4f749fb724f5c0e98d64
+      id: req_31582a4f1b8f42ff882da759c2d53ecc
       created: 1779418514960
       modified: 1779418600731
       isPrivate: false
@@ -529,16 +529,48 @@ collection:
         send: true
         store: true
       rebuildPath: true
+  - url: http://localhost:8080/consulta/medico/2
+    name: ListandoConsultasPorMedicos
+    meta:
+      id: req_02a3814e41d14940a84b8f4c6dad82e2
+      created: 1780359838026
+      modified: 1780360143615
+      isPrivate: false
+      description: ""
+      sortKey: -1778955254394.25
+    method: GET
+    body:
+      mimeType: application/json
+      text: |-
+        {
+        	
+        	
+        }
+    headers:
+      - name: Content-Type
+        value: application/json
+      - name: User-Agent
+        value: insomnia/12.6.0
+        description: ""
+        disabled: false
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
-    id: jar_a85dcc591d9ddede4cba1b59f1729d9e62e86674
+    id: jar_d51f8fef484947789d8d1132f48f410e
     created: 1778955254323
     modified: 1778955254323
 environments:
   name: Base Environment
   meta:
-    id: env_a85dcc591d9ddede4cba1b59f1729d9e62e86674
+    id: env_3275f876ad8f4958912ff5e3f6b2e9cd
     created: 1778955254319
     modified: 1778955254319
     isPrivate: false

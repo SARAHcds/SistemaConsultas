@@ -8,6 +8,7 @@ import br.com.SpringBoot.enums.StatusConsulta;
 import br.com.SpringBoot.repository.ClienteRepository;
 import br.com.SpringBoot.repository.MedicoRepository;
 import java.time.LocalTime;
+import br.com.SpringBoot.model.Cliente;
 
 import java.util.List;
 
@@ -22,6 +23,10 @@ public class ConsultaService {
 
     @Autowired
     private MedicoRepository medicoRepository;
+
+    public List<Consulta> listarPorMedico(Integer idMedico) {
+        return consultaRepository.findByMedicoIdOrderByDataConsultaAscHoraConsultaAsc(idMedico);
+    }
 
     // DEFNINDO HORÁRIO COMERCIAL PARA A CLINICA
     // SALVAR CONSULTA
@@ -62,10 +67,22 @@ public class ConsultaService {
         }
         return null;}
 
+    public List<Consulta> listarPorCpfCliente(String cpf) {
+        Cliente cliente = clienteRepository.findByCpf(cpf);
+
+        if (cliente == null) {
+            return List.of();
+        }
+
+        return consultaRepository.findByClienteId(cliente.getId());
+    }
+
     // LISTAR CONSULTAS
     public List<Consulta> listar() {
         return consultaRepository.findAll();
     }
+
+
 
     // ALTERAR / REAGENDAR CONSULTA
     public Consulta alterarConsulta(Long protocolo, Consulta consultaAlterada) {

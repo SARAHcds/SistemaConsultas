@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle Médico</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container medico-container">
+    <h1>Consultas Agendadas</h1>
+
+    <p id="nomeMedico" class="texto-branco"></p>
+
+    <div id="listaConsultas"></div>
+
+    <a href="/login-medico" class="botao sair">Sair</a>
+</div>
+
+<script>
+    const medicoId = localStorage.getItem("medicoId");
+    const medicoNome = localStorage.getItem("medicoNome");
+
+    document.getElementById("nomeMedico").innerHTML =
+        "<strong>Médico:</strong> " + medicoNome;
+
+    async function carregarConsultas() {
+        if (medicoId == null) {
+            alert("Médico não identificado. Faça login novamente.");
+            window.location.href = "/login-medico";
+            return;
+        }
+
+        const resposta = await fetch("/consulta/medico/" + medicoId);
+
+        if (!resposta.ok) {
+            alert("Erro ao carregar consultas.");
+            return;
+        }
+
+        const consultas = await resposta.json();
+        const lista = document.getElementById("listaConsultas");
+
+        lista.innerHTML = "";
+
+        if (consultas.length === 0) {
+            lista.innerHTML = `
+                <p class="texto-branco">
+                    Nenhuma consulta agendada para este médico.
+                </p>
+            `;
+            return;
+        }
+
+        consultas.forEach(consulta => {
+            lista.innerHTML += `
+                <div class="consulta-card">
+                    <strong>Protocolo:</strong> ${consulta.protocolo}<br>
+                    <strong>Data:</strong> ${consulta.dataConsulta}<br>
+                    <strong>Hora:</strong> ${consulta.horaConsulta}<br>
+                    <strong>Status:</strong> ${consulta.status}<br>
+                    <strong>Cliente:</strong> ${consulta.cliente ? consulta.cliente.nome : "Não informado"}
+                </div>
+            `;
+        });
+    }
+
+    carregarConsultas();
+</script>
+
+</body>
+</html>

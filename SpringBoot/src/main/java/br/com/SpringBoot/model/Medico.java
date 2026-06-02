@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import br.com.SpringBoot.enums.StatusMedico;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-
+import jakarta.persistence.Column;
 @Entity
 @Table(name = "Medico")
 
@@ -20,11 +20,16 @@ public class Medico {
 
     private String nome;
     private String cpf;
+
     private String telefone;
-    private String nomeEspecialidade;
+
+    @Column(name = "especialidade")
+    private String especialidade;
 
     @Enumerated(EnumType.STRING)
     private StatusMedico status;
+
+    private String senha;
 
     public Integer getId() {
         return id;
@@ -50,21 +55,15 @@ public class Medico {
         this.cpf = cpf;
     }
 
-    public String getTelefone() {
-        return telefone;
+    public String getTelefone() {return telefone;}
+
+    public void setTelefone(String telefone) {this.telefone = telefone;}
+
+    public String getEspecialidade() {
+        return especialidade;
     }
 
-    public void setTelefone(String telefone) {
-        this.telefone = telefone;
-    }
-
-    public String getNomeEspecialidade() {
-        return nomeEspecialidade;
-    }
-
-    public void setNomeEspecialidade(String nomeEspecialidade) {
-        this.nomeEspecialidade = nomeEspecialidade;
-    }
+    public void setEspecialidade(String especialidade) {this.especialidade = especialidade;}
 
     public StatusMedico getStatus() {
         return status;
@@ -73,4 +72,8 @@ public class Medico {
     public void setStatus(StatusMedico status) {
         this.status = status;
     }
+
+    public String getSenha() {return senha;}
+
+    public void setSenha(String senha) {this.senha = senha;}
 }

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import br.com.SpringBoot.enums.StatusConsulta;
+import java.util.List;
 
 @Repository
 public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
@@ -16,5 +17,8 @@ public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
             StatusConsulta status
     );
 
+    List<Consulta> findByClienteId(Integer idCliente);
+
+    List<Consulta> findByMedicoIdOrderByDataConsultaAscHoraConsultaAsc(Integer idMedico);
 
 } //Tipagem da chave primária

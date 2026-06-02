@@ -16,6 +16,12 @@ public class MedicoController {
     @Autowired
     private MedicoService medicoService;
 
+    @GetMapping("/teste")
+    public List<Medico> teste() {
+        return medicoService.listar();
+    }
+
+
     //SALVAR
     @PostMapping
     public Medico salvar(@RequestBody MedicoDTO medicoDTO){
@@ -25,10 +31,15 @@ public class MedicoController {
         medico.setNome(medicoDTO.getNome());
         medico.setCpf(medicoDTO.getCpf());
         medico.setTelefone(medicoDTO.getTelefone());
-        medico.setNomeEspecialidade(medicoDTO.getNomeEspecialidade());
+        medico.setEspecialidade(medicoDTO.getEspecialidade());
         medico.setStatus(medicoDTO.getStatus());
 
         return medicoService.salvar(medico);
+    }
+
+    @PostMapping("/login")
+    public Medico login(@RequestBody Medico medico) {
+        return medicoService.login(medico.getCpf(), medico.getSenha());
     }
 
     //LISTAR
@@ -54,6 +65,7 @@ public class MedicoController {
     public List<String> listarEspecialidades() {
         return medicoService.listarEspecialidades();
     }
+
     //ATUALIZAR MÉDICO
 
     @PutMapping("/{id}")

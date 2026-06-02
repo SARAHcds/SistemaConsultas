@@ -1,81 +1,58 @@
-Drop database db_consultas;
+DROP DATABASE IF EXISTS db_consultas;
 
-Create database db_consultas;
+CREATE DATABASE db_consultas;
 
-Use db_consultas;
+USE db_consultas;
 
-CREATE TABLE IF NOT EXISTS Cliente (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nome VARCHAR(150) NOT NULL,
-    cpf varchar(11) NOT NULL,
-    email VARCHAR(150) NOT NULL,
-    telefone VARCHAR(11) NOT NULL,
-    nascimento DATE NOT NULL
-);
-    
-
-CREATE TABLE IF NOT EXISTS Medico (
-	id INT PRIMARY KEY AUTO_INCREMENT,
-    nome varchar(150) not null,
-    cpf varchar(11) not null,
-    telefone varchar(11) not null,
-    nomeEspecialidade varchar(30),
-    status VARCHAR(15) DEFAULT 'ATIVO'
-    );
-
-    
-Create table if not exists Consulta (
-	protocolo bigint primary key auto_increment,
-	dataConsulta date not null,
-    horaConsulta time not null,
-    status varchar(15),
-    id_cliente int,
-    foreign key (id_cliente) references Cliente(id),
-    id_medico int,
-    foreign key (id_medico) references Medico(id)
-);
- 
-
-
-Create table if not exists Atendente (
-	id int primary key auto_increment,
-	nome varchar(150) not null,
-	cpf VARCHAR(11) not null
+CREATE TABLE Cliente (
+                         id INT PRIMARY KEY AUTO_INCREMENT,
+                         nome VARCHAR(150) NOT NULL,
+                         cpf VARCHAR(11) NOT NULL UNIQUE,
+                         email VARCHAR(150) NOT NULL,
+                         telefone VARCHAR(11) NOT NULL,
+                         nascimento DATE NOT NULL
 );
 
+CREATE TABLE Medico (
+                        id INT PRIMARY KEY AUTO_INCREMENT,
+                        nome VARCHAR(150) NOT NULL,
+                        cpf VARCHAR(11) NOT NULL UNIQUE,
+                        senha VARCHAR(8) NOT NULL,
+                        telefone VARCHAR(11) NOT NULL,
+                        especialidade VARCHAR(30),
+                        status VARCHAR(15) DEFAULT 'ATIVO'
+);
 
-Select * from Cliente; 
+CREATE TABLE Colaborador (
+                             id INT PRIMARY KEY AUTO_INCREMENT,
+                             nome VARCHAR(150) NOT NULL,
+                             cpf VARCHAR(11) NOT NULL UNIQUE,
+                             senha VARCHAR(8) NOT NULL
+);
 
-Select * from Medico;
+CREATE TABLE Consulta (
+                          protocolo BIGINT PRIMARY KEY AUTO_INCREMENT,
+                          data_consulta DATE NOT NULL,
+                          hora_consulta TIME NOT NULL,
+                          status VARCHAR(15),
+                          id_cliente INT,
+                          id_medico INT,
+                          FOREIGN KEY (id_cliente) REFERENCES Cliente(id),
+                          FOREIGN KEY (id_medico) REFERENCES Medico(id)
+);
 
-Select * from Consulta;    
+INSERT INTO Colaborador (nome, cpf, senha)
+VALUES ('Colaborador Teste', '12345678901', '12345678');
 
-DESCRIBE Consulta;
+INSERT INTO Medico (nome, cpf, senha, telefone, especialidade, status) VALUES
+                                                                           ('Dr. Carlos Henrique', '00000000000', '12345678', '11988887777', 'Clínico Geral','ATIVO'),
+                                                                           ('Dra. Mariana Lopes', '10233344455', '12345678', '11977776666', 'Cardiologia', 'ATIVO'),
+                                                                           ('Dr. Rafael Mendes', '10344455566', '12345678', '11966665555', 'Dermatologia', 'ATIVO'),
+                                                                           ('Dra. Camila Rocha', '10455566677','12345678', '11955554444', 'Pediatria','ATIVO'),
+                                                                           ('Dr. Bruno Almeida', '10566677788','12345678', '11944443333', 'Ortopedia','ATIVO'),
+                                                                           ('Dra. Ana Paula', '10111111111','12345678', '11999999999', 'Dermatologia', 'ATIVO'),
+                                                                           ('Dr. Carlos Lima', '10222222222','12345678', '11988888888', 'Cardiologia', 'ATIVO');
 
-ALTER TABLE Consulta
-DROP COLUMN dataConsulta;
-
-ALTER TABLE Consulta
-DROP COLUMN horaConsulta;
-
-SELECT cpf, COUNT(*)
-FROM Cliente
-GROUP BY cpf
-HAVING COUNT(*) > 1;
-
-DELETE FROM Consulta
-WHERE protocolo > 0;
-
-DELETE FROM Cliente
-WHERE id > 0;
-
-ALTER TABLE cliente
-ADD CONSTRAINT uk_cliente_cpf UNIQUE (cpf);
-
-
-INSERT INTO Medico (nome, cpf, telefone, nomeEspecialidade) VALUES
-('Dr. Carlos Henrique', '11122233344', '11988887777', 'Clínico Geral'),
-('Dra. Mariana Lopes', '22233344455', '11977776666', 'Cardiologia'),
-('Dr. Rafael Mendes', '33344455566', '11966665555', 'Dermatologia'),
-('Dra. Camila Rocha', '44455566677', '11955554444', 'Pediatria'),
-('Dr. Bruno Almeida', '55566677788', '11944443333', 'Ortopedia');
+SELECT * FROM Cons
+                  ulta;
+SELECT * FROM Medico;

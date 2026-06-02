@@ -1,71 +1,180 @@
-body {
+:root{
+    --verde-fundo: #6fae9b;
+    --verde-card: #0d4b38;
+    --verde-botao: #145c47;
+    --verde-hover: #1b7559;
+    --texto: #ffffff;
+    --borda: rgba(255,255,255,0.2);
+}
+
+body{
+    margin:0;
+    min-height:100vh;
     font-family: Arial, sans-serif;
-    background-color: #eaf3ff;
+    background: var(--verde-fundo);
+}
+
+.container{
+    width:450px;
+    margin:50px auto;
+    padding:40px;
+    background: var(--verde-card);
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+h1{
+    color:var(--texto);
+    text-align:center;
+}
+
+label{
+    color:var(--texto);
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-top:5px;
+    margin-bottom:20px;
+    box-sizing:border-box;
+}
+
+.botao{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:var(--verde-botao);
+    color:white;
+    cursor:pointer;
+}
+
+.botao:hover{
+    background:var(--verde-hover);
+}
+
+.card-resumo{
+    padding:15px;
+    border:1px solid var(--borda);
+    border-radius:8px;
+    color:white;
+}
+
+body {
     margin: 0;
-    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+    background: #79b2a1;
 }
 
 .container {
-    width: 400px;
-    margin: 60px auto;
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px #cccccc;
-}
+    width: 450px;
+    padding: 40px;
 
-h1 {
+    background: #0b4f3c;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+
     text-align: center;
-    color: #1d4f91;
 }
 
-form {
-    display: flex;
-    flex-direction: column;
-}
-
-label {
-    margin-top: 12px;
-    font-weight: bold;
-}
-
-input {
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid #aaa;
-    border-radius: 6px;
-}
-
-button, .botao {
-    margin-top: 20px;
-    padding: 12px;
-    background-color: #1d4f91;
+.container h1 {
     color: white;
-    border: none;
-    border-radius: 6px;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 16px;
+    margin-bottom: 35px;
+    font-size: 48px;
 }
 
-button:hover, .botao:hover {
-    background-color: #163d70;
-}
+.opcao {
+    display: block;
 
-p {
-    text-align: center;
-}
-
-#resumoConsulta{
-    margin-top: 20px;
+    margin-bottom: 15px;
     padding: 15px;
-    background-color: #f1f7ff;
+
+    background: #145c47;
+
+    color: white;
+    text-decoration: none;
+
     border-radius: 8px;
-    border: 1px solid #aac7ee;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    transition: 0.3s;
 }
 
-#resumoConsulta p{
-    text-align: left;
-    margin: 5px 0;
+.opcao:hover {
+    background: #1b7559;
+    transform: translateY(-2px);
+}
+
+.card-resumo{
+    margin-top:20px;
+    padding:15px;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:10px;
+    color:white;
+    text-align:left;
+    line-height:1.8;
+}
+
+.card-resumo strong{
+    color:white;
+}
+
+#historicoConsultas{
+    color:white;
+}
+
+#historicoConsultas h2{
+    color:white;
+    text-align:center;
+}
+
+.consulta-card{
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:15px;
+    color:white;
+    text-align:left;
+}
+
+.texto-branco{
+    color:white;
+    font-size:18px;
+    text-align:center;
+}
+
+.medico-container{
+    text-align:center;
+}
+
+.sair{
+    display:block;
+    margin-top:20px;
+    text-decoration:none;
+    box-sizing:border-box;
+    font-weight:bold;
+}
+
+.card-consulta,
+.consulta-card{
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:10px;
+    padding:15px;
+    margin-top:15px;
+    color:white;
+    text-align:left;
+    line-height:1.7;
 }

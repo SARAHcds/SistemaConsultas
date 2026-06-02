@@ -2,13 +2,13 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <title>Login de Cliente</title>
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
 <div class="container">
-    <h1>Login</h1>
+    <h1>Login para Clientes</h1>
 
     <form id="formLogin">
         <label>CPF</label>
@@ -18,12 +18,14 @@
         <input type="date" id="nascimento">
 
         <button type="submit" class="botao">Entrar</button>
+
+        <p>
+            Ainda não tem cadastro?
+            <a href="/cadastro-cliente">Faça seu cadastro</a>
+        </p>
     </form>
 
-    <p>
-        Ainda não tem cadastro?
-        <a href="/cadastro-cliente">Cadastrar cliente</a>
-    </p>
+    <p><a href="/">Voltar para login</a></p>
 </div>
 <script>
     const form = document.getElementById("formLogin");
@@ -36,7 +38,9 @@
 
         const resposta = await fetch("/cliente/login", {
             method: "POST",
-            headers: {"Content-Type": "application/json"},
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify({
                 cpf: cpf,
                 nascimento: nascimento
@@ -46,14 +50,21 @@
         if (resposta.ok) {
             const cliente = await resposta.json();
 
+            if (cliente == null || cliente.id == null) {
+                alert("CPF ou data de nascimento inválidos!");
+                return;
+            }
+
             localStorage.setItem("clienteId", cliente.id);
+            localStorage.setItem("clienteNome", cliente.nome);
 
             alert("Login realizado com sucesso!");
-            window.location.href = "/agendamento-consulta";
+            window.location.href = "/controle-consulta-cliente";
         } else {
-            alert("CPF ou data de nascimento inválidos!");
+            alert("Erro ao fazer login!");
         }
     });
 </script>
+
 </body>
 </html>
